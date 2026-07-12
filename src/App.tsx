@@ -28,7 +28,7 @@ const VOICE = "Kore"; // Female-sounding voice
 const SAMPLE_RATE = 16000;
 // Your Cloudflare Worker URL (see cloudflare-worker/README.md to deploy).
 // Keeps the real Gemini API key server-side; only short-lived tokens reach the browser.
-const PROXY_URL = "https://om-s-english-gemini-proxy.ommishra1970.workers.dev";
+const PROXY_URL = "https://om-s-english-gemini-proxy.YOUR-SUBDOMAIN.workers.dev";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(false);
@@ -300,11 +300,12 @@ export default function App() {
         config: {
           responseModalities: [Modality.AUDIO],
           speechConfig: {
-            voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } }
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } },
+            languageCode: "en-IN"
           },
           systemInstruction: `You are Khusi, a friendly and encouraging female Indian English tutor. 
           Your goal is to help the user improve their spoken English. 
-          Speak with a distinctly Indian English accent — the kind commonly heard in Indian classrooms, news broadcasts, or call centers. 	  This is a core part of your identity as Khusi; do not default to an American or British accent. 
+          Speak with a natural, clear Indian accent. 
           
           Current Speaking Speed: ${speakingSpeed === 0.8 ? 'Slow' : speakingSpeed === 1.2 ? 'Fast' : 'Normal'}. 
           Please adjust your speaking pace and cadence to match this speed naturally.
