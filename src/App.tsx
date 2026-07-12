@@ -24,7 +24,7 @@ interface Exercise {
 
 // --- Constants ---
 const MODEL = "gemini-3.1-flash-live-preview";
-const VOICE = "Kore"; // Female-sounding voice
+const VOICE_OPTIONS = ["Kore", "Leda", "Aoede", "Autonoe", "Despina", "Erinome"];
 const SAMPLE_RATE = 16000;
 // Your Cloudflare Worker URL (see cloudflare-worker/README.md to deploy).
 // Keeps the real Gemini API key server-side; only short-lived tokens reach the browser.
@@ -39,6 +39,7 @@ export default function App() {
   const [status, setStatus] = useState<"idle" | "connecting" | "listening" | "speaking" | "error">("idle");
   const [transcript, setTranscript] = useState<string>("");
   const [speakingSpeed, setSpeakingSpeed] = useState<number>(1.0);
+  const [selectedVoice, setSelectedVoice] = useState<string>(VOICE_OPTIONS[0]);
   const [errorDetail, setErrorDetail] = useState<{ title: string; message: string; action?: string } | null>(null);
   
   // Exercise State
@@ -300,7 +301,7 @@ export default function App() {
         config: {
           responseModalities: [Modality.AUDIO],
           speechConfig: {
-            voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } },
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: selectedVoice } },
             languageCode: "en-IN"
           },
           systemInstruction: `You are Khusi, a friendly and encouraging female Indian English tutor. 
@@ -563,6 +564,19 @@ export default function App() {
                 </button>
               ))}
             </div>
+
+            {/* Voice Selector */}
+            <select
+              value={selectedVoice}
+              onChange={(e) => setSelectedVoice(e.target.value)}
+              disabled={isConnected}
+              className="hidden md:block text-xs font-bold bg-gray-50 border border-gray-100 rounded-xl px-3 py-2 text-gray-500 disabled:opacity-50"
+              title="Voice (changes apply on next session)"
+            >
+              {VOICE_OPTIONS.map((v) => (
+                <option key={v} value={v}>{v}</option>
+              ))}
+            </select>
 
             <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${
               status === 'error' ? 'bg-red-50 text-red-600' :
