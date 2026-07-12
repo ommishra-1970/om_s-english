@@ -1,0 +1,5 @@
+{
+  "name": "Om's English",
+  "description": "A real-time conversational English tutor with an Indian accent to help improve spoken English skills.",
+  "requestFramePermissions": ["microphone"]
+}

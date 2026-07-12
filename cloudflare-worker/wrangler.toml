@@ -1,0 +1,6 @@
+name = "om-s-english-gemini-proxy"
+main = "worker.js"
+compatibility_date = "2026-07-01"
+
+# GEMINI_API_KEY is set as a secret, NOT here:
+#   wrangler secret put GEMINI_API_KEY
