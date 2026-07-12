@@ -28,7 +28,7 @@ const VOICE = "Kore"; // Female-sounding voice
 const SAMPLE_RATE = 16000;
 // Your Cloudflare Worker URL (see cloudflare-worker/README.md to deploy).
 // Keeps the real Gemini API key server-side; only short-lived tokens reach the browser.
-const PROXY_URL = "https://om-s-english-gemini-proxy.YOUR-SUBDOMAIN.workers.dev";
+const PROXY_URL = "https://om-s-english-gemini-proxy.ommishra1970.workers.dev";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(false);
