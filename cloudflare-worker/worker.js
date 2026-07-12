@@ -46,7 +46,7 @@ export default {
     }
 
     if (url.pathname === "/token" && request.method === "POST") {
-      return handleTokenRequest(env, cors);
+      return handleTokenRequest(request, env, cors);
     }
 
     if (url.pathname === "/exercises" && request.method === "POST") {
@@ -60,8 +60,20 @@ export default {
   },
 };
 
-async function handleTokenRequest(env, cors) {
+async function handleTokenRequest(request, env, cors) {
   try {
+    // Let the client tell us which voice it wants for this session,
+    // since ephemeral tokens only permit fields explicitly granted here.
+    let requestedVoice = "Kore";
+    try {
+      const body = await request.json();
+      if (body && typeof body.voice === "string") {
+        requestedVoice = body.voice;
+      }
+    } catch {
+      // No JSON body sent — fall back to default voice.
+    }
+
     const ai = new GoogleGenAI({
       apiKey: env.GEMINI_API_KEY,
       httpOptions: { apiVersion: "v1alpha" },
@@ -78,6 +90,10 @@ async function handleTokenRequest(env, cors) {
           config: {
             sessionResumption: {},
             responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: requestedVoice } },
+              languageCode: "en-IN",
+            },
           },
         },
         httpOptions: { apiVersion: "v1alpha" },

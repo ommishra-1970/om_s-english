@@ -287,7 +287,11 @@ export default function App() {
     try {
       // Fetch a short-lived ephemeral token from our proxy instead of using
       // a raw API key client-side. The real key stays on the server.
-      const tokenRes = await fetch(`${PROXY_URL}/token`, { method: "POST" });
+      const tokenRes = await fetch(`${PROXY_URL}/token`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ voice: selectedVoice }),
+      });
       if (!tokenRes.ok) {
         throw new Error(`Could not get session token (${tokenRes.status})`);
       }
